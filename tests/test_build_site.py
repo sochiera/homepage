@@ -112,6 +112,7 @@ def test_build_outputs_exact_routes_and_metadata(writing: Path, tmp_path: Path):
         ("/pobierz/mealspire-1.8.apk", "Mealspire — aplikacja na Androida (APK 1.8)"),
         ("https://github.com/sochiera/italiano#readme", "Opis projektu Parlo"),
         (f"/pobierz/parlo-{PARLO['versionName']}.apk", f"Parlo — aplikacja na Androida (APK {PARLO['versionName']})"),
+        ("https://www.credly.com/badges/0a0f325f-21dc-4778-a0cf-f7205d1469b4/public_url", "Claude Certified Developer – Professional (Credly)"),
         ("https://github.com/sochiera", "GitHub"),
         ("https://www.linkedin.com/in/jan-sochiera-a98bb7a8/", "LinkedIn"),
     ]
@@ -355,6 +356,19 @@ def test_home_bio_and_career_placement(writing: Path, tmp_path: Path):
     assert "Technical Leader" in about and "Sii Poland" in about
     assert "rozwijania swoich projektów" in about
     assert all(value not in about for value in ("orkiestrator", "Ostatnie projekty", "Twórczość literacka", "Agent Loop"))
+
+
+def test_home_embeds_credly_certification(writing: Path, tmp_path: Path):
+    out = tmp_path / "site"
+    result = build(writing, out)
+    assert result.returncode == 0, result.stderr
+    home = (out / "index.html").read_text()
+    badge_id = "0a0f325f-21dc-4778-a0cf-f7205d1469b4"
+    frame = f'https://www.credly.com/embedded_badge/{badge_id}'
+    assert home.count(f'<iframe src="{frame}" width="150" height="270"') == 1
+    assert "<script" not in home.lower()
+    assert f'href="https://www.credly.com/badges/{badge_id}/public_url"' in home
+    assert frame not in (out / "o-mnie/index.html").read_text()
 
 
 def test_llms_txt_lists_only_public_pages(locked: dict, tmp_path: Path):
