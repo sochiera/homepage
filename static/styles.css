@@ -70,6 +70,7 @@ footer a { color:var(--ink); }
 .prose.microblog h2 { font:500 .8125rem/1.4 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin:0 0 .9rem; }
 .prose.microblog .entry-block { padding-top:2.25rem; margin:0 0 .5rem; border-top:1px solid var(--rule); }
 .prose.microblog .entry-block:first-child { padding-top:0; border-top:0; }
+.prose.microblog img { max-width:100%; height:auto; }
 
 /* Protected microblog entries: only the date, a small lock marker and the shared unlock form are public. */
 .prose.microblog .locked-entry { margin:0 0 .5rem; padding-top:.75rem; border-top:1px solid var(--rule); }
